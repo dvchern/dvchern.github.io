@@ -185,6 +185,12 @@
   .step:last-child::after { display: none; }
   .step h3 { font: 500 25px/1.2 var(--display); margin: 0 0 10px; }
   .step p { margin: 0; font-size: 16px; color: var(--ink-2); }
+  .prices { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 80px; border: 1px solid var(--rule); }
+  .price { padding: 34px 30px; text-align: center; }
+  .price + .price { border-left: 1px solid var(--rule); }
+  .price b { display: block; font: 400 46px/1.1 var(--display); color: var(--accent); margin-bottom: 8px; }
+  .price span { font-size: 15px; color: var(--ink-2); }
+  .price-note { margin: 20px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
 
   /* автор */
   .author { background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -248,6 +254,8 @@
     .fact + .fact { border-left: 0; border-top: 1px solid var(--rule); }
     .fact { padding: 30px 10px; }
     .steps { grid-template-columns: 1fr; }
+    .prices { grid-template-columns: 1fr; }
+    .price + .price { border-left: 0; border-top: 1px solid var(--rule); }
     .channel { min-width: 0; width: 100%; }
     .proof { white-space: normal; }
     .card-portrait figcaption { padding: 70px 26px 28px; }
@@ -335,12 +343,12 @@
           <p>Я профессиональный редактор и работаю с текстами с 1992 года. За это время через мои руки прошли рукописи многих авторов, и известных, и тех, чья первая книга только готовилась выйти в свет.</p>
           <p>Как литературный редактор я слышу текст: ритм фразы, интонацию, лишнее слово, сбой в логике повествования. Моя задача — сделать текст сильнее и при этом сохранить голос автора.</p>
           <p>Как корректор я довожу текст до безупречной чистоты: орфография, пунктуация, единообразие написаний, типографика.</p>
-          <p>Я и сам пишу: у меня есть собственные книги и стихи. Поэтому работу с рукописью я вижу с обеих сторон стола.</p>
+          <p>Я и сам пишу: мой фэнтези-роман вышел в издательстве «Азбука», ещё я пишу стихи. Поэтому работу с рукописью я вижу с обеих сторон стола.</p>
         </div>
       </div>
       <div class="highlight reveal">
         Мне довелось быть редактором «Ракового корпуса» Александра Солженицына.
-        <small>Из редакторской практики</small>
+        <small>Издательство «Мера», 1995</small>
       </div>
     </div>
   </section>
@@ -404,8 +412,8 @@
           <p>Пришлите рукопись или фрагмент и расскажите о задаче: что за книга, для кого и к какому сроку.</p>
         </div>
         <div class="step reveal">
-          <h3>Оценка</h3>
-          <p>Читаю текст, предлагаю формат работы и называю сроки и стоимость.</p>
+          <h3>Пробная правка</h3>
+          <p>Бесплатно правлю первые 3 страницы, чтобы вы увидели мой подход. Затем называю сроки и итоговую стоимость.</p>
         </div>
         <div class="step reveal">
           <h3>Правка</h3>
@@ -416,6 +424,21 @@
           <p>Чистый, выверенный текст, готовый к изданию, в печати или на Amazon.</p>
         </div>
       </div>
+      <div class="prices reveal" id="prices">
+        <div class="price">
+          <b>200&nbsp;₽</b>
+          <span>за 1000 знаков<br>редактура и корректура</span>
+        </div>
+        <div class="price">
+          <b>Дешевле</b>
+          <span>только корректура или только редактура, скидки за&nbsp;объём</span>
+        </div>
+        <div class="price">
+          <b>3&nbsp;страницы</b>
+          <span>пробной правки бесплатно</span>
+        </div>
+      </div>
+      <p class="price-note reveal">Литературная обработка, книга под ключ, перевод и издание на&nbsp;Amazon стоят по договорённости: цена зависит от объёма и задачи.</p>
     </div>
   </section>
 
@@ -428,8 +451,12 @@
       </div>
       <div class="author-grid">
         <div></div>
-        <p class="verse reveal">Я автор собственных книг и стихов. Я знаю, каково отдавать рукопись в чужие руки.</p>
-        <p class="reveal">Поэтому моя правка бережна к замыслу. Я не переписываю автора под себя, а помогаю ему звучать точнее, чище и сильнее. Свой литературный опыт я вкладываю в каждый текст, с которым работаю.</p>
+        <p class="verse reveal">Я автор книги и стихов. Я знаю, каково отдавать рукопись в чужие руки.</p>
+        <div class="reveal">
+          <p>Мой фэнтези-роман «Путешествие в страну снов» вышел в издательстве «Азбука» под псевдонимом Дмитрий Дримов.</p>
+          <p style="margin-top:1em">Поэтому моя правка бережна к замыслу. Я не переписываю автора под себя, а помогаю ему звучать точнее, чище и сильнее.</p>
+          <p style="margin-top:1.6em"><a class="btn btn-line" href="https://www.ozon.ru/product/puteshestvie-v-stranu-snov-drimov-dmitriy-3522491363" target="_blank" rel="noopener">Книга на Ozon</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -438,7 +465,7 @@
   <div class="en" lang="en">
     <div class="wrap en-grid">
       <div class="sec-num reveal">In English</div>
-      <p class="reveal"><b>Dmitry Chernyshov</b> is a professional literary editor and proofreader working since 1992. He offers editing and proofreading of Russian texts, full manuscript preparation for publication, ghostwriting from idea to finished book, translation into English and publishing on Amazon. Contact via Telegram <a href="https://t.me/Dmitry_Drimov">@Dmitry_Drimov</a> or WhatsApp <a href="https://wa.me/79052276537">+7&nbsp;905&nbsp;227-65-37</a>.</p>
+      <p class="reveal"><b>Dmitry Chernyshov</b> is a professional literary editor and proofreader working since 1992. He offers editing and proofreading of Russian texts, full manuscript preparation for publication, ghostwriting from idea to finished book, translation into English and publishing on Amazon. He is also the author of a fantasy novel published by Azbuka. Based in Saint Petersburg, works remotely. Contact via Telegram <a href="https://t.me/Dmitry_Drimov">@Dmitry_Drimov</a> or WhatsApp <a href="https://wa.me/79052276537">+7&nbsp;905&nbsp;227-65-37</a>.</p>
     </div>
   </div>
 
@@ -461,6 +488,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
           <span><small>Телефон</small><strong>+7 905 227-65-37</strong></span>
         </a>
+        <a class="channel" href="mailto:dvchern@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+          <span><small>E-mail</small><strong>dvchern@gmail.com</strong></span>
+        </a>
       </div>
     </div>
   </section>
@@ -470,7 +501,7 @@
 <footer>
   <div class="wrap">
     <span>© Дмитрий Чернышов · литературный редактор и корректор</span>
-    <span>С 1992 года</span>
+    <span>Санкт-Петербург · работаю удалённо · самозанятый</span>
   </div>
 </footer>
 

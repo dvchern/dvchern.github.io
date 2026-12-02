@@ -9,6 +9,10 @@
 <meta property="og:title" content="Дмитрий Чернышов — литературный редактор">
 <meta property="og:description" content="Редактура, корректура и подготовка книги к изданию под ключ. В профессии с 1992 года.">
 <meta property="og:url" content="https://dvchern.github.io/">
+<meta property="og:image" content="https://dvchern.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5efe4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f1a15'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23f5efe4' text-anchor='middle'%3E%D0%94%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,18 +109,23 @@
   .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
   .card-portrait {
-    position: relative; aspect-ratio: 4/5; background: var(--ink); color: var(--paper);
-    display: flex; flex-direction: column; justify-content: space-between; padding: 40px;
-    box-shadow: 0 30px 60px -30px rgba(31,26,21,.55);
+    position: relative; margin: 0; aspect-ratio: 4/5; background: var(--ink); color: var(--paper);
+    overflow: hidden; box-shadow: 0 30px 60px -30px rgba(31,26,21,.55);
+  }
+  .card-portrait img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%;
+    filter: sepia(.18) saturate(.82) contrast(1.03);
   }
   .card-portrait::after {
-    content: ""; position: absolute; inset: 14px; border: 1px solid rgba(245,239,228,.22); pointer-events: none;
+    content: ""; position: absolute; inset: 14px; border: 1px solid rgba(245,239,228,.45); pointer-events: none;
   }
-  .monogram { font: 400 clamp(120px, 15vw, 190px)/.8 var(--display); letter-spacing: -.04em; }
-  .monogram span { color: var(--accent-soft); font-style: italic; }
-  .card-portrait .since { font: 500 12px/1.4 var(--text); letter-spacing: .24em; text-transform: uppercase; opacity: .7; }
+  .card-portrait figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 40px 40px;
+    background: linear-gradient(to top, rgba(31,26,21,.94) 0%, rgba(31,26,21,.75) 45%, rgba(31,26,21,0) 100%);
+  }
+  .card-portrait .since { font: 500 12px/1.4 var(--text); letter-spacing: .24em; text-transform: uppercase; color: #e6c2b8; margin-bottom: 12px; }
   .card-portrait blockquote {
-    margin: 0; font: italic 400 24px/1.35 var(--display); opacity: .95;
+    margin: 0; font: italic 400 24px/1.35 var(--display);
   }
 
   /* ── цифры ── */
@@ -218,7 +227,7 @@
     .nav ul { display: none; }
     .hero { padding: 56px 0 72px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
-    .card-portrait { aspect-ratio: auto; min-height: 340px; }
+    .card-portrait { max-width: 520px; }
     .sec-head, .about-grid, .en-grid { grid-template-columns: 1fr; gap: 14px; }
     .about-text { columns: 1; }
     .highlight { margin-left: 0; padding: 28px 26px; font-size: 23px; }
@@ -241,6 +250,9 @@
     .steps { grid-template-columns: 1fr; }
     .channel { min-width: 0; width: 100%; }
     .proof { white-space: normal; }
+    .card-portrait figcaption { padding: 70px 26px 28px; }
+    .card-portrait .since { font-size: 10px; letter-spacing: .16em; margin-bottom: 8px; }
+    .card-portrait blockquote { font-size: 19px; }
     .eyebrow { font-size: 11px; letter-spacing: .14em; gap: 10px; }
     .eyebrow::before { width: 24px; }
     .fab {
@@ -291,11 +303,13 @@
           <a class="btn btn-line" href="#services">Услуги</a>
         </div>
       </div>
-      <aside class="card-portrait reveal" aria-label="Визитная карточка">
-        <div class="since">Редактор · Корректор · Автор</div>
-        <div class="monogram">Д<span>Ч</span></div>
-        <blockquote>«Хорошая редактура незаметна: читатель слышит только автора».</blockquote>
-      </aside>
+      <figure class="card-portrait reveal">
+        <img src="img/dmitry.jpg" width="960" height="1200" alt="Дмитрий Чернышов, литературный редактор">
+        <figcaption>
+          <div class="since">Редактор · Корректор · Автор</div>
+          <blockquote>«Хорошая редактура незаметна: читатель слышит только автора».</blockquote>
+        </figcaption>
+      </figure>
     </div>
   </div>
 
